@@ -65,3 +65,8 @@ packages:
 #
 # Allow a newer minor version of GHC than the snapshot specifies
 # compiler-check: newer-minor
+
+# Use ghcup's GHC instead of a Stack-downloaded one, so its ABI matches the
+# GHC that ghcup's haskell-language-server binaries were built against.
+system-ghc: true
+install-ghc: false
