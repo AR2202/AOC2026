@@ -25,6 +25,11 @@ dependencies:
 - math-functions
 - split
 
+# Ormolu enables QuasiQuotes by default, which misparses compact list
+# comprehensions like [x|x<-xs]. Keep it off so formatters agree with GHC.
+default-extensions:
+- NoQuasiQuotes
+
 ghc-options:
 - -Wall
 - -Wcompat

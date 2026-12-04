@@ -36,6 +36,8 @@ library
       Paths_AOC2026
   hs-source-dirs:
       src
+  default-extensions:
+      NoQuasiQuotes
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
       base >=4.7 && <5
@@ -52,6 +54,8 @@ executable AOC2026-exe
       Paths_AOC2026
   hs-source-dirs:
       app
+  default-extensions:
+      NoQuasiQuotes
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       AOC2026
@@ -70,6 +74,8 @@ test-suite AOC2026-test
       Paths_AOC2026
   hs-source-dirs:
       test
+  default-extensions:
+      NoQuasiQuotes
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       AOC2026
