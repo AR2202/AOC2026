@@ -1,3 +1,5 @@
+{-# LANGUAGE FlexibleContexts #-}
+
 module Day03 (ex03a, day03a, ex03b) where
 
 import Data.List (group, intersect, isPrefixOf, isSuffixOf, sort, transpose)
@@ -23,7 +25,7 @@ solve03b file = do
   input <- readFile file
   putStrLn "not yet solved"
 
--- print $ parallels $ map fst . filter ((=='#') . snd) $ addCoordinates $ lines input
+  print $ parallels $ map fst . filter ((== '#') . snd) $ addCoordinates $ lines input
 
 makeCoordinates :: Int -> Int -> [(Int, Int)]
 makeCoordinates x y = (,) <$> [1 .. x] <*> [1 .. y]
@@ -56,13 +58,12 @@ allSquares (x : xs) = lineSquares (x : xs) 1 + allSquares xs
 manhattenDistance :: (Num a, Num b) => (a, b) -> (a, b) -> (a, b)
 manhattenDistance (x, y) (v, w) = (v - x, w - y)
 
-allDistances2x :: (Num a, Num b) => [(a, b)] -> [(a, b)]
-allDistances2x (x : y : xs) = manhattenDistance x y : allDistances2x (x : xs)
+allDistances2x (x : y : xs) = (manhattenDistance x y, b x y) : allDistances2x (x : xs)
 allDistances2x _ = []
 
-allDistances :: (Num a, Num b) => [(a, b)] -> [[(a, b)]]
 allDistances [] = []
 allDistances (x : xs) = allDistances2x (x : xs) : allDistances xs
 
-parallels :: (Ord a, Ord b, Num a, Num b) => [(a, b)] -> [Int]
 parallels l = map length $ filter ((>= 2) . length) $ group $ sort $ concat $ allDistances l
+
+b (x, y) (v, w) = fromIntegral y - fromIntegral x * (fromIntegral w - fromIntegral y) / (fromIntegral v - fromIntegral x)
