@@ -1,4 +1,4 @@
-module Day08 (ex08a, day08a) where
+module Day08 (ex08a, day08a, atPos, findLetter, findPw) where
 
 
 day08a :: IO ()
@@ -17,8 +17,22 @@ solve08a file = do
   let extended = extendString startStr 1 (startPos + len - 1 - length startStr)
   let pw = take len $ drop (startPos - 1) extended
   print  pw
+  print $ findPw (startPos + 100000000000000) len startStr
+
+
 
 
 extendString current step remLen = if remLen <= 0 
     then current
     else extendString (current ++ reverse ((take step . drop (step-1)) current))  (step + 1) (remLen - step)
+
+atPos :: Int -> String -> Int
+atPos x s = 
+    let a = x - length s
+        n = floor (0.5*sqrt (fromIntegral  (8*a + 1)) - 0.5)
+        rem = a - (( n*(n+1)) `div` 2)
+        in if rem == 0 then n else  2*(n + 1) - rem
+findLetter x s = if x <= (length s) then s !! (x-1) else findLetter (atPos x s) s
+
+findPw x 0 s = []
+findPw x len s = (findLetter x s) : findPw (x+1) (len - 1) s 
