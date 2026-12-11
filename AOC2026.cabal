@@ -25,6 +25,7 @@ source-repository head
 
 library
   exposed-modules:
+      Common
       Day01
       Day02
       Day03
@@ -33,6 +34,8 @@ library
       Day06
       Day07
       Day08
+      Day09
+      Day11
       Lib
   other-modules:
       Paths_AOC2026

@@ -1,10 +1,11 @@
-module Day07 (ex07a, day07a) where
+module Day07 (ex07a, day07a, ex07b) where
 
 import Data.List
 import Data.List.Split (splitOn)
 import qualified Data.Map as M
+import qualified Data.Set as S
 
-data Location = At Int Int | From String Int Int | Between String String deriving (Show, Read, Eq)
+data Location = At Int Int | From String Int Int | FromBetw String String | Between String String deriving (Show, Read, Eq, Ord)
 
 day07a :: IO ()
 day07a = solve07a "input/day07.txt"
@@ -18,6 +19,14 @@ solve07a file = do
   let locs = makeLocationMap $ lines input
   print $ findLocation locs "SHOVEL"
 
+ex07b :: IO ()
+ex07b = solve07b "input/example07.txt"
+solve07b :: FilePath -> IO ()
+solve07b file = do
+  input <- readFile file
+  let locs =  complementLoactionMap $makeLocationMap $ lines input
+  print locs
+
 splitIs :: [Char] -> [[Char]]
 splitIs = splitOn " is "
 
@@ -29,6 +38,13 @@ betweenCoords (x, y) (v, w) = ((x + v) `div` 2, (y + w) `div` 2)
 
 findLocation :: M.Map String Location -> String -> (Int, Int)
 findLocation m x = case M.lookup x m of
+  Just (At i j) -> (i, j)
+  Just (From y i j) -> addCoords i j $ findLocation m y
+  Just (Between s t) -> betweenCoords (findLocation m s) (findLocation m t)
+  Nothing -> (0, 0)
+
+findLocation' :: M.Map String Location -> String -> (Int, Int)
+findLocation' m x = case M.lookup x m of
   Just (At i j) -> (i, j)
   Just (From y i j) -> addCoords i j $ findLocation m y
   Just (Between s t) -> betweenCoords (findLocation m s) (findLocation m t)
@@ -66,5 +82,17 @@ location s = (head (splitIs s), parseAsLocation (last (splitIs s)))
 makeLocationMap :: [[Char]] -> M.Map [Char] Location
 makeLocationMap = M.fromList . map location
 
+complementLoactionMap m = M.unionsWith S.union [m',alt1, alt2]
+    where m' = M.map S.singleton m
+          alt1 =  M.map S.singleton $ M.foldrWithKey (\k v m -> uncurry M.insert  (complementLocation k v) m) M.empty m
+          alt2 =  M.map S.singleton $ M.foldrWithKey (\k v m -> uncurry M.insert  (complementLocation' k v) m) M.empty m
+
 keysWithX :: M.Map [Char] a -> [[Char]]
 keysWithX m = filter (isInfixOf "X") $ M.keys m
+
+complementLocation k (At i j) = (k, At i j)
+complementLocation k (From a x y) = (a, From k (-1*x) (-1*y))
+complementLocation k (Between a b) = (a, FromBetw b k)
+
+complementLocation' k (Between a b) = (b, FromBetw a k)
+complementLocation' k x = (k, x)

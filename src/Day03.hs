@@ -1,9 +1,9 @@
 {-# LANGUAGE FlexibleContexts #-}
 
 module Day03 (ex03a, day03a, ex03b) where
-
 import Data.List (group, intersect, isPrefixOf, isSuffixOf, sort, transpose)
-import Numeric.SpecFunctions
+
+import Common
 
 day03a :: IO ()
 day03a = solve03a "input/day03.txt"
@@ -27,14 +27,14 @@ solve03b file = do
 
   print $ parallels $ map fst . filter ((== '#') . snd) $ addCoordinates $ lines input
 
-makeCoordinates :: Int -> Int -> [(Int, Int)]
-makeCoordinates x y = (,) <$> [1 .. x] <*> [1 .. y]
+-- makeCoordinates :: Int -> Int -> [(Int, Int)]
+-- makeCoordinates x y = (,) <$> [1 .. x] <*> [1 .. y]
 
-addCoordinates :: [String] -> [((Int, Int), Char)]
-addCoordinates ls = zip coordlist chars
-  where
-    coordlist = makeCoordinates ((length . head) ls) (length ls)
-    chars = (concat . transpose) ls
+-- addCoordinates :: [String] -> [((Int, Int), Char)]
+-- addCoordinates ls = zip coordlist chars
+--   where
+--     coordlist = makeCoordinates ((length . head) ls) (length ls)
+--     chars = (concat . transpose) ls
 
 addCoordinateLine :: [b] -> [(Integer, b)]
 addCoordinateLine = zip [1 ..]
